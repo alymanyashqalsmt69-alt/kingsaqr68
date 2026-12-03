@@ -70,13 +70,13 @@ body{
   margin:0;
   background:var(--bg);
   color:var(--text);
-  font-family:'Cairo', system-ui, -apple-system, Segoe UI, Roboto, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  font-family:'Cairo', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
   transition:background 0.4s, color 0.4s;
   text-align:center;
   overflow-x:hidden;
 }
 html[lang="en"] body{
-  font-family:'Poppins', system-ui, -apple-system, Segoe UI, Roboto, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  font-family:'Poppins', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
 }
 html[lang="en"] .hero h1,
 html[lang="en"] .section h2,
@@ -1040,23 +1040,6 @@ footer{
   font-weight:800;
   opacity:0.9;
 }
-/* ====== حركة الإيموجي (تظهر بشكل متحرك حيّ واقعي) ====== */
-.emoji-anim{
-  display:inline-block;
-  animation:emojiBounce 1.8s ease-in-out infinite;
-  transform-origin:center bottom;
-  filter:drop-shadow(0 2px 4px rgba(0,0,0,0.35));
-  font-style:normal;
-}
-.emoji-anim:nth-of-type(2n){animation-delay:0.3s; animation-duration:2.1s;}
-.emoji-anim:nth-of-type(3n){animation-delay:0.6s; animation-duration:1.6s;}
-@keyframes emojiBounce{
-  0%,100%{transform:scale(1) rotate(0deg);}
-  20%{transform:scale(1.18) rotate(-6deg);}
-  40%{transform:scale(1.05) rotate(0deg);}
-  60%{transform:scale(1.22) rotate(6deg);}
-  80%{transform:scale(1.08) rotate(0deg);}
-}
 </style>
 </head>
 <body>
@@ -1134,7 +1117,7 @@ footer{
 <button id="messageButton" class="message-button"><i class="fas fa-comment-dots"></i></button>
 
 <div class="marquee" id="marquee">
-  <span id="marqueeText"> صلِّ على النبي محمد ﷺ  صلِّ على النبي محمد ﷺ </span>
+  <span id="marqueeText"> صلِّ على النبي محمد ﷺ  صلِّ على النبي محمد ﷺ </span>
 </div>
 
 <section class="hero">
@@ -1148,6 +1131,11 @@ footer{
     <span id="dynamicRoleText">مطور بوتات تلجرام بكل الأنواع</span>
   </div>
 
+  <div class="hero-quick-actions">
+    <button id="sharePageBtn" class="action-pill-btn">
+      <i class="fas fa-share-alt"></i> <span id="sharePageText">مشاركة الصفحة</span>
+    </button>
+  </div>
 </section>
 
 <div class="search-container">
@@ -1354,9 +1342,10 @@ const translations = {
     languageLabel: "اللغة:",
     langBtn: "العربية / English",
     closeModal: "إغلاق",
-    marqueeText: " صلِّ على النبي محمد ﷺ  صلِّ على النبي محمد ﷺ ",
+    marqueeText: " صلِّ على النبي محمد ﷺ  صلِّ على النبي محمد ﷺ ",
     heroName: "الملك صقر",
     squareStatus: "متاح للتواصل والمشاريع",
+    sharePageText: "مشاركة الصفحة",
     searchPlaceholder: "ابحث عن قناة، بوت، أو مقالة للملك صقر...",
     zikr1: "اذكر الله",
     zikr2: "استغفر الله",
@@ -1544,6 +1533,7 @@ const translations = {
     marqueeText: " Blessings upon Prophet Muhammad ﷺ  Blessings upon Prophet Muhammad ﷺ ",
     heroName: "King Saqr",
     squareStatus: "Available for Contact & Projects",
+    sharePageText: "Share Page",
     searchPlaceholder: "Search channels, bots, or King Saqr articles...",
     zikr1: "Remember Allah",
     zikr2: "Astaghfirullah",
@@ -1792,6 +1782,7 @@ function updateLanguage(lang) {
   document.getElementById("marqueeText").innerText = t.marqueeText;
   document.getElementById("heroName").innerHTML = t.heroName + ' <span class="check">\u2713</span>';
   document.getElementById("squareStatusBadge").innerText = t.squareStatus;
+  document.getElementById("sharePageText").innerText = t.sharePageText;
   document.getElementById("siteSearchInput").placeholder = t.searchPlaceholder;
   document.getElementById("dynamicRoleText").innerText = t.rolesList[0];
 
@@ -2027,6 +2018,29 @@ function formatTime(sec) {
   return m + ':' + (s < 10 ? '0' : '') + s;
 }
 
+function copyTextFallback(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); } catch (e) {}
+  document.body.removeChild(ta);
+}
+
+document.getElementById("sharePageBtn").onclick = async () => {
+  const shareData = {
+    title: currentLanguage === 'ar' ? "الملك صقر" : "King Saqr",
+    text: currentLanguage === 'ar' ? "الموقع الرسمي للمطور الملك صقر - الأمن السيبراني وتطوير البوتات والمواقع" : "Official Website of Developer King Saqr",
+    url: window.location.href
+  };
+  if (navigator.share) {
+    try { await navigator.share(shareData); } catch (e) {}
+  } else {
+    copyTextFallback(window.location.href);
+    showToast(currentLanguage === 'ar' ? "تم نسخ رابط الصفحة للمشاركة!" : "Page Link Copied to Share!");
+  }
+};
+
 const siteSearchInput = document.getElementById("siteSearchInput");
 const clearSearchBtn = document.getElementById("clearSearchBtn");
 
@@ -2097,74 +2111,6 @@ function animateCyberBg() {
 window.onload = function() {
   animateCyberBg();
 };
-
-/* ====== محرّك تحويل الإيموجي إلى إيموجي متحرك (لا يعدّل النصوص، فقط يغلّفها) ====== */
-(function animateAllEmojis(){
-  const emojiRegex = /([\u{1F300}-\u{1FAFF}\u{1F000}-\u{1F2FF}\u{2600}-\u{27BF}][\u{FE0F}]?)/gu;
-
-  function walkAndWrap(root){
-    if (!root) return;
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-      acceptNode(node){
-        const p = node.parentNode;
-        if (!p) return NodeFilter.FILTER_REJECT;
-        const tag = p.tagName;
-        if (tag === "SCRIPT" || tag === "STYLE" || tag === "TEXTAREA" || tag === "OPTION") {
-          return NodeFilter.FILTER_REJECT;
-        }
-        if (p.classList && p.classList.contains("emoji-anim")) {
-          return NodeFilter.FILTER_REJECT;
-        }
-        return NodeFilter.FILTER_ACCEPT;
-      }
-    });
-    const nodes = [];
-    let n;
-    while ((n = walker.nextNode())){
-      emojiRegex.lastIndex = 0;
-      if (emojiRegex.test(n.textContent)) nodes.push(n);
-    }
-    nodes.forEach(textNode => {
-      const text = textNode.textContent;
-      emojiRegex.lastIndex = 0;
-      const parts = text.split(emojiRegex);
-      if (parts.length <= 1) return;
-      const frag = document.createDocumentFragment();
-      parts.forEach(part => {
-        if (!part) return;
-        emojiRegex.lastIndex = 0;
-        if (emojiRegex.test(part)){
-          const span = document.createElement("span");
-          span.className = "emoji-anim";
-          span.textContent = part;
-          frag.appendChild(span);
-        } else {
-          frag.appendChild(document.createTextNode(part));
-        }
-      });
-      textNode.parentNode.replaceChild(frag, textNode);
-    });
-  }
-
-  function boot(){
-    walkAndWrap(document.body);
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => setTimeout(boot, 60));
-  } else {
-    setTimeout(boot, 60);
-  }
-
-  // إعادة اللف عند تغيير اللغة (المحتوى الديناميكي)
-  const origUpdateLang = window.updateLanguage;
-  if (typeof origUpdateLang === "function") {
-    window.updateLanguage = function(lang){
-      origUpdateLang(lang);
-      setTimeout(boot, 30);
-    };
-  }
-})();
 </script>
 </body>
 </html>
