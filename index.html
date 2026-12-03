@@ -70,13 +70,13 @@ body{
   margin:0;
   background:var(--bg);
   color:var(--text);
-  font-family:'Cairo', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-family:'Cairo', system-ui, -apple-system, Segoe UI, Roboto, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
   transition:background 0.4s, color 0.4s;
   text-align:center;
   overflow-x:hidden;
 }
 html[lang="en"] body{
-  font-family:'Poppins', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-family:'Poppins', system-ui, -apple-system, Segoe UI, Roboto, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
 }
 html[lang="en"] .hero h1,
 html[lang="en"] .section h2,
@@ -160,8 +160,12 @@ body.light .topbar-title{
   transition:0.25s;
   box-shadow:0 2px 10px rgba(0,0,0,0.15);
 }
-.top-icon-btn i{
+.top-icon-btn svg{
+  display:block;
+  flex-shrink:0;
   color:var(--gold);
+  filter:drop-shadow(0 0 6px var(--gold));
+  animation:topbarSvgGlow 2.4s ease-in-out infinite;
 }
 .top-icon-btn:hover, .top-icon-btn.active-btn{
   transform:translateY(-2px) scale(1.04);
@@ -169,8 +173,9 @@ body.light .topbar-title{
   color:#000 !important;
   box-shadow:0 0 15px var(--gold);
 }
-.top-icon-btn:hover i, .top-icon-btn.active-btn i{
+.top-icon-btn:hover svg, .top-icon-btn.active-btn svg{
   color:#000 !important;
+  filter:drop-shadow(0 0 8px rgba(0,0,0,0.35));
 }
 .top-heart-btn{
   background:linear-gradient(135deg, #ff1744, #ff4081);
@@ -188,9 +193,23 @@ body.light .topbar-title{
   box-shadow:0 0 14px rgba(255,23,68,0.5);
   transition:0.25s;
 }
+.top-heart-btn svg{
+  display:block;
+  flex-shrink:0;
+  filter:drop-shadow(0 0 7px rgba(255,255,255,0.85));
+  animation:topbarHeartBeat 1.6s ease-in-out infinite;
+}
 .top-heart-btn:hover{
   transform:scale(1.08);
   box-shadow:0 0 22px #ff1744;
+}
+@keyframes topbarSvgGlow{
+  0%,100%{transform:scale(1); opacity:0.95;}
+  50%{transform:scale(1.12); opacity:1;}
+}
+@keyframes topbarHeartBeat{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.18);}
 }
 @media (max-width: 640px){
   .topbar{
@@ -1040,6 +1059,23 @@ footer{
   font-weight:800;
   opacity:0.9;
 }
+/* ====== حركة الإيموجي (تظهر بشكل متحرك حيّ واقعي) ====== */
+.emoji-anim{
+  display:inline-block;
+  animation:emojiBounce 1.8s ease-in-out infinite;
+  transform-origin:center bottom;
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,0.35));
+  font-style:normal;
+}
+.emoji-anim:nth-of-type(2n){animation-delay:0.3s; animation-duration:2.1s;}
+.emoji-anim:nth-of-type(3n){animation-delay:0.6s; animation-duration:1.6s;}
+@keyframes emojiBounce{
+  0%,100%{transform:scale(1) rotate(0deg);}
+  20%{transform:scale(1.18) rotate(-6deg);}
+  40%{transform:scale(1.05) rotate(0deg);}
+  60%{transform:scale(1.22) rotate(6deg);}
+  80%{transform:scale(1.08) rotate(0deg);}
+}
 </style>
 </head>
 <body>
@@ -1048,18 +1084,18 @@ footer{
 
 <header class="topbar">
   <div class="topbar-group">
-    <button id="settingsBtn" class="top-icon-btn" title="الإعدادات"><i class="fas fa-cog"></i></button>
-    <button id="themeToggle" class="top-icon-btn" title="الوضع الليلي / النهاري"><i class="fas fa-moon"></i></button>
+    <button id="settingsBtn" class="top-icon-btn" title="الإعدادات"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+    <button id="themeToggle" class="top-icon-btn" title="الوضع الليلي / النهاري"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
     <button id="topLangBtn" class="top-icon-btn" title="تبديل اللغة">EN</button>
-    <button id="topColorBtn" class="top-icon-btn" title="تغيير لون الثيم"><i class="fas fa-palette"></i></button>
-    <button id="autoColorCycleBtn" class="top-icon-btn active-btn" title="التبديل التلقائي للألوان"><i class="fas fa-sync-alt fa-spin"></i></button>
+    <button id="topColorBtn" class="top-icon-btn" title="تغيير لون الثيم"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></button>
+    <button id="autoColorCycleBtn" class="top-icon-btn active-btn" title="التبديل التلقائي للألوان"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></button>
   </div>
 
   <div class="topbar-title" id="topbarTitle">الملك صقر</div>
 
   <div class="topbar-group">
-    <button id="musicToggleBtn" class="top-icon-btn" title="تشغيل الموسيقى"><i class="fas fa-music"></i></button>
-    <button id="heartLikeBtn" class="top-heart-btn" title="تفاعل القلوب"><i class="fas fa-heart"></i> <span id="heartCount">158</span></button>
+    <button id="musicToggleBtn" class="top-icon-btn" title="تشغيل الموسيقى"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
+    <button id="heartLikeBtn" class="top-heart-btn" title="تفاعل القلوب"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> <span id="heartCount">158</span></button>
   </div>
 </header>
 
@@ -1117,7 +1153,7 @@ footer{
 <button id="messageButton" class="message-button"><i class="fas fa-comment-dots"></i></button>
 
 <div class="marquee" id="marquee">
-  <span id="marqueeText"> صلِّ على النبي محمد ﷺ  صلِّ على النبي محمد ﷺ </span>
+  <span id="marqueeText"> صلِّ على النبي محمد ﷺ  صلِّ على النبي محمد ﷺ </span>
 </div>
 
 <section class="hero">
@@ -1131,11 +1167,6 @@ footer{
     <span id="dynamicRoleText">مطور بوتات تلجرام بكل الأنواع</span>
   </div>
 
-  <div class="hero-quick-actions">
-    <button id="sharePageBtn" class="action-pill-btn">
-      <i class="fas fa-share-alt"></i> <span id="sharePageText">مشاركة الصفحة</span>
-    </button>
-  </div>
 </section>
 
 <div class="search-container">
@@ -1254,7 +1285,9 @@ const modalThemeBtn = document.getElementById("modalThemeBtn");
 function toggleLightDark() {
   document.body.classList.toggle("light");
   const isLight = document.body.classList.contains("light");
-  btn.innerHTML = isLight ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+  btn.innerHTML = isLight
+    ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>'
+    : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
 }
 btn.onclick = toggleLightDark;
 modalThemeBtn.onclick = toggleLightDark;
@@ -1342,10 +1375,9 @@ const translations = {
     languageLabel: "اللغة:",
     langBtn: "العربية / English",
     closeModal: "إغلاق",
-    marqueeText: " صلِّ على النبي محمد ﷺ  صلِّ على النبي محمد ﷺ ",
+    marqueeText: " صلِّ على النبي محمد ﷺ  صلِّ على النبي محمد ﷺ ",
     heroName: "الملك صقر",
     squareStatus: "متاح للتواصل والمشاريع",
-    sharePageText: "مشاركة الصفحة",
     searchPlaceholder: "ابحث عن قناة، بوت، أو مقالة للملك صقر...",
     zikr1: "اذكر الله",
     zikr2: "استغفر الله",
@@ -1533,7 +1565,6 @@ const translations = {
     marqueeText: " Blessings upon Prophet Muhammad ﷺ  Blessings upon Prophet Muhammad ﷺ ",
     heroName: "King Saqr",
     squareStatus: "Available for Contact & Projects",
-    sharePageText: "Share Page",
     searchPlaceholder: "Search channels, bots, or King Saqr articles...",
     zikr1: "Remember Allah",
     zikr2: "Astaghfirullah",
@@ -1782,7 +1813,6 @@ function updateLanguage(lang) {
   document.getElementById("marqueeText").innerText = t.marqueeText;
   document.getElementById("heroName").innerHTML = t.heroName + ' <span class="check">\u2713</span>';
   document.getElementById("squareStatusBadge").innerText = t.squareStatus;
-  document.getElementById("sharePageText").innerText = t.sharePageText;
   document.getElementById("siteSearchInput").placeholder = t.searchPlaceholder;
   document.getElementById("dynamicRoleText").innerText = t.rolesList[0];
 
@@ -1904,15 +1934,19 @@ setInterval(() => {
 autoColorCycleBtn.onclick = () => {
   autoColorCycleActive = !autoColorCycleActive;
   autoColorCycleBtn.classList.toggle("active-btn", autoColorCycleActive);
-  const icon = autoColorCycleBtn.querySelector("i");
+  const svg = autoColorCycleBtn.querySelector("svg");
   if (autoColorCycleActive) {
-    icon.classList.add("fa-spin");
+    if (svg) svg.style.animation = "spin 2.2s linear infinite";
     showToast(currentLanguage === 'ar' ? "التبديل التلقائي للألوان: مفعل" : "Auto Color Cycle: ON");
   } else {
-    icon.classList.remove("fa-spin");
+    if (svg) svg.style.animation = "topbarSvgGlow 2.4s ease-in-out infinite";
     showToast(currentLanguage === 'ar' ? "التبديل التلقائي للألوان: متوقف" : "Auto Color Cycle: OFF");
   }
 };
+if (autoColorCycleActive) {
+  const initCycleSvg = autoColorCycleBtn.querySelector("svg");
+  if (initCycleSvg) initCycleSvg.style.animation = "spin 2.2s linear infinite";
+}
 
 let heartsTotal = 158;
 const heartLikeBtn = document.getElementById("heartLikeBtn");
@@ -2018,29 +2052,6 @@ function formatTime(sec) {
   return m + ':' + (s < 10 ? '0' : '') + s;
 }
 
-function copyTextFallback(text) {
-  const ta = document.createElement("textarea");
-  ta.value = text;
-  document.body.appendChild(ta);
-  ta.select();
-  try { document.execCommand("copy"); } catch (e) {}
-  document.body.removeChild(ta);
-}
-
-document.getElementById("sharePageBtn").onclick = async () => {
-  const shareData = {
-    title: currentLanguage === 'ar' ? "الملك صقر" : "King Saqr",
-    text: currentLanguage === 'ar' ? "الموقع الرسمي للمطور الملك صقر - الأمن السيبراني وتطوير البوتات والمواقع" : "Official Website of Developer King Saqr",
-    url: window.location.href
-  };
-  if (navigator.share) {
-    try { await navigator.share(shareData); } catch (e) {}
-  } else {
-    copyTextFallback(window.location.href);
-    showToast(currentLanguage === 'ar' ? "تم نسخ رابط الصفحة للمشاركة!" : "Page Link Copied to Share!");
-  }
-};
-
 const siteSearchInput = document.getElementById("siteSearchInput");
 const clearSearchBtn = document.getElementById("clearSearchBtn");
 
@@ -2111,6 +2122,74 @@ function animateCyberBg() {
 window.onload = function() {
   animateCyberBg();
 };
+
+/* ====== محرّك تحويل الإيموجي إلى إيموجي متحرك (لا يعدّل النصوص، فقط يغلّفها) ====== */
+(function animateAllEmojis(){
+  const emojiRegex = /([\u{1F300}-\u{1FAFF}\u{1F000}-\u{1F2FF}\u{2600}-\u{27BF}][\u{FE0F}]?)/gu;
+
+  function walkAndWrap(root){
+    if (!root) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(node){
+        const p = node.parentNode;
+        if (!p) return NodeFilter.FILTER_REJECT;
+        const tag = p.tagName;
+        if (tag === "SCRIPT" || tag === "STYLE" || tag === "TEXTAREA" || tag === "OPTION") {
+          return NodeFilter.FILTER_REJECT;
+        }
+        if (p.classList && p.classList.contains("emoji-anim")) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    const nodes = [];
+    let n;
+    while ((n = walker.nextNode())){
+      emojiRegex.lastIndex = 0;
+      if (emojiRegex.test(n.textContent)) nodes.push(n);
+    }
+    nodes.forEach(textNode => {
+      const text = textNode.textContent;
+      emojiRegex.lastIndex = 0;
+      const parts = text.split(emojiRegex);
+      if (parts.length <= 1) return;
+      const frag = document.createDocumentFragment();
+      parts.forEach(part => {
+        if (!part) return;
+        emojiRegex.lastIndex = 0;
+        if (emojiRegex.test(part)){
+          const span = document.createElement("span");
+          span.className = "emoji-anim";
+          span.textContent = part;
+          frag.appendChild(span);
+        } else {
+          frag.appendChild(document.createTextNode(part));
+        }
+      });
+      textNode.parentNode.replaceChild(frag, textNode);
+    });
+  }
+
+  function boot(){
+    walkAndWrap(document.body);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => setTimeout(boot, 60));
+  } else {
+    setTimeout(boot, 60);
+  }
+
+  // إعادة اللف عند تغيير اللغة (المحتوى الديناميكي)
+  const origUpdateLang = window.updateLanguage;
+  if (typeof origUpdateLang === "function") {
+    window.updateLanguage = function(lang){
+      origUpdateLang(lang);
+      setTimeout(boot, 30);
+    };
+  }
+})();
 </script>
 </body>
 </html>
